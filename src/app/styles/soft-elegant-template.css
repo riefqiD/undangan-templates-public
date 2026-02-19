@@ -1,0 +1,470 @@
+/* Soft Elegant Invitation Theme */
+.soft-elegant-template {
+  --soft-bg: #fdf6f0;
+  --soft-ink: #786452;
+  --soft-primary: #5e4b3e;
+  --soft-gold: #d4b996;
+  --soft-secondary: #9a8174;
+  min-height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at 10% 10%, rgba(255, 255, 255, 0.62), transparent 42%), var(--soft-bg);
+  color: var(--soft-ink);
+}
+
+.soft-hero {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.soft-glow {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.soft-glow--top {
+  top: 0;
+  left: 0;
+  width: 16rem;
+  height: 16rem;
+  transform: translate(-50%, -50%);
+  filter: blur(100px);
+  background: radial-gradient(circle at center, rgba(244, 191, 191, 0.62), rgba(244, 191, 191, 0));
+}
+
+.soft-glow--bottom {
+  right: 0;
+  bottom: 0;
+  width: 24rem;
+  height: 24rem;
+  transform: translate(50%, 50%);
+  filter: blur(120px);
+  background: radial-gradient(circle at center, rgba(198, 214, 247, 0.62), rgba(198, 214, 247, 0));
+}
+
+.soft-hero-shell {
+  position: relative;
+  width: min(100%, 42rem);
+  padding: 3rem 3rem 3.5rem;
+  border-radius: 1000px 1000px 100px 100px;
+  border: 1px solid rgba(212, 185, 150, 0.42);
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(7px);
+  box-shadow: 0 20px 50px rgba(94, 75, 62, 0.14);
+}
+
+.soft-hero-kicker {
+  margin: 0;
+  color: var(--soft-secondary);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+}
+
+.soft-hero-title {
+  margin: 2rem 0 0;
+  color: var(--soft-primary);
+  font-family: "Times New Roman", serif;
+  font-size: clamp(3rem, 8vw, 5rem);
+  line-height: 0.98;
+}
+
+.soft-hero-title span {
+  display: block;
+}
+
+.soft-hero-amp {
+  margin: 0.5rem 0;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  color: var(--soft-gold);
+  font-style: italic;
+}
+
+.soft-hero-divider {
+  width: 4rem;
+  height: 1px;
+  margin: 2rem auto;
+  background: var(--soft-gold);
+}
+
+.soft-hero-date {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 300;
+}
+
+.soft-hero-guest-chip {
+  margin: 1.5rem auto 0;
+  display: inline-block;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  box-shadow: 0 6px 14px rgba(94, 75, 62, 0.08);
+  padding: 0.7rem 1.9rem;
+}
+
+.soft-hero-guest-label {
+  margin: 0;
+  color: #6b7280;
+  font-style: italic;
+  font-size: 0.85rem;
+}
+
+.soft-hero-guest-name {
+  margin: 0.2rem 0 0;
+  color: var(--soft-primary);
+  font-family: "Times New Roman", serif;
+  font-size: 1.12rem;
+}
+
+.soft-curve {
+  width: 100%;
+  display: block;
+  height: 92px;
+  color: #ffffff;
+}
+
+.soft-curve--hero-divider {
+  position: relative;
+  margin-top: -8rem;
+  z-index: 20;
+}
+
+.soft-curve--top-divider {
+  background: var(--soft-bg);
+}
+
+.soft-curve--bottom-divider {
+  position: relative;
+  z-index: 20;
+}
+
+.soft-section {
+  position: relative;
+  padding: 3rem 1.5rem;
+}
+
+.soft-shell {
+  width: min(100%, 70rem);
+  margin: 0 auto;
+}
+
+.soft-shell--center {
+  text-align: center;
+}
+
+.soft-section-title {
+  margin: 0;
+  color: var(--soft-primary);
+  font-family: "Times New Roman", serif;
+  font-size: clamp(2.3rem, 5vw, 3.1rem);
+}
+
+.soft-section-couple {
+  background: #ffffff;
+  z-index: 20;
+}
+
+.soft-couple-grid {
+  margin-top: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem 5rem;
+  flex-wrap: wrap;
+}
+
+.soft-couple-card-group {
+  text-align: center;
+}
+
+.soft-couple-card {
+  transition: transform 360ms ease, box-shadow 360ms ease;
+}
+
+.soft-couple-photo-card {
+  width: 14rem;
+  height: 18rem;
+  margin: 0 auto;
+  border-radius: 100px;
+  overflow: hidden;
+  border: 4px solid #fdf6f0;
+  box-shadow: 0 18px 28px rgba(94, 75, 62, 0.14);
+}
+
+.soft-couple-card-group:hover .soft-couple-photo-card {
+  transform: translateY(-8px);
+}
+
+.soft-couple-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.soft-couple-name {
+  margin: 1.15rem 0 0;
+  color: var(--soft-primary);
+  font-family: "Times New Roman", serif;
+  font-size: 2rem;
+}
+
+.soft-couple-lineage {
+  margin: 0.45rem 0 0;
+  color: var(--soft-secondary);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.soft-couple-role {
+  margin: 0.45rem 0 0;
+  color: var(--soft-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+}
+
+.soft-couple-heart {
+  color: var(--soft-gold);
+  animation: softPulse 2.2s ease-in-out infinite;
+}
+
+.soft-couple-quote {
+  margin: 4rem auto 0;
+  max-width: 42rem;
+  color: #6b7280;
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.soft-section-events {
+  background: var(--soft-bg);
+}
+
+.soft-events-stack {
+  margin-top: 3rem;
+  display: grid;
+  gap: 2rem;
+}
+
+.soft-event-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem 2.1rem;
+  border-radius: 50px;
+  background: #ffffff;
+  box-shadow: 0 10px 20px rgba(94, 75, 62, 0.1);
+  transition: transform 300ms ease, box-shadow 300ms ease;
+}
+
+.soft-event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 24px rgba(94, 75, 62, 0.12);
+}
+
+.soft-event-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.5rem;
+  height: 100%;
+}
+
+.soft-event-strip--gold {
+  background: var(--soft-gold);
+}
+
+.soft-event-strip--brown {
+  background: var(--soft-secondary);
+}
+
+.soft-event-icon-wrap {
+  width: 6rem;
+  height: 6rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fdf6f0;
+  transition: transform 400ms ease;
+}
+
+.soft-event-card--matrimony .soft-event-icon-wrap {
+  color: var(--soft-gold);
+}
+
+.soft-event-card--reception .soft-event-icon-wrap {
+  color: var(--soft-secondary);
+}
+
+.soft-event-card:hover .soft-event-icon-wrap {
+  transform: scale(1.08);
+}
+
+.soft-event-body {
+  flex: 1;
+}
+
+.soft-event-body h3 {
+  margin: 0;
+  color: var(--soft-primary);
+  font-family: "Times New Roman", serif;
+  font-size: 2rem;
+}
+
+.soft-event-body p {
+  margin: 0.6rem 0 0;
+  color: var(--soft-secondary);
+  font-size: 1.1rem;
+}
+
+.soft-event-location {
+  margin-top: 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #6b7280;
+}
+
+.soft-event-action {
+  flex-shrink: 0;
+}
+
+.soft-map-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.35rem;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  transition: filter 220ms ease;
+}
+
+.soft-map-button:hover {
+  filter: brightness(0.93);
+}
+
+.soft-map-button--primary {
+  background: var(--soft-primary);
+}
+
+.soft-map-button--secondary {
+  background: var(--soft-secondary);
+}
+
+.soft-main-content {
+  background: #ffffff;
+  padding-bottom: 5rem;
+}
+
+.soft-section-gift .soft-section-description {
+  margin: 0.8rem auto 0;
+  max-width: 40rem;
+  color: #6b7280;
+}
+
+.soft-bank-grid {
+  margin-top: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.soft-rsvp-shell {
+  background: #fdf6f0;
+  border-radius: 40px;
+  padding: 2rem 2rem 2.5rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.soft-rsvp-shell .soft-section-title {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.soft-section-wishes .soft-section-title {
+  margin-bottom: 2.5rem;
+}
+
+.soft-footer {
+  margin-top: 1rem;
+  text-align: center;
+  color: rgba(117, 100, 86, 0.7);
+  font-size: 0.85rem;
+}
+
+@keyframes softPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 980px) {
+  .soft-hero-shell {
+    padding: 2.5rem 2rem 3rem;
+  }
+
+  .soft-event-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.3rem;
+  }
+
+  .soft-event-location {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .soft-hero {
+    padding: 1rem;
+  }
+
+  .soft-hero-kicker {
+    letter-spacing: 0.28em;
+  }
+
+  .soft-hero-shell {
+    border-radius: 200px 200px 50px 50px;
+    padding: 2.1rem 1.2rem 2.4rem;
+  }
+
+  .soft-curve {
+    height: 70px;
+  }
+
+  .soft-curve--hero-divider {
+    margin-top: -4rem;
+  }
+
+  .soft-section {
+    padding: 2.2rem 1rem;
+  }
+
+  .soft-rsvp-shell {
+    padding: 1.4rem 1rem 1.8rem;
+  }
+}

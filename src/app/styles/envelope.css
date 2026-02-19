@@ -1,0 +1,362 @@
+/* Opening Cover Animation */
+.opening-cover {
+  opacity: 1;
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.opening-cover--fade {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.opening-cover__backdrop {
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.04);
+  filter: brightness(0.58) saturate(1.02);
+}
+
+.opening-cover__veil {
+  background:
+    radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.2), transparent 48%),
+    radial-gradient(circle at 50% 55%, transparent 18%, rgba(15, 23, 42, 0.44) 92%),
+    linear-gradient(160deg, rgba(15, 23, 42, 0.48), rgba(30, 41, 59, 0.64));
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: min(96vw, 540px);
+  perspective: 1900px;
+  transform-style: preserve-3d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.envelope-wrapper.is-idle {
+  animation: envelopeFloat 4.6s ease-in-out infinite;
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 0;
+  padding: 0;
+  background: linear-gradient(160deg, #5f7497 0%, #415a80 56%, #344969 100%);
+  border-radius: 16px;
+  overflow: visible;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 28px 30px rgba(15, 23, 42, 0.45));
+  transition: transform 420ms ease;
+}
+
+.envelope:not(.open):hover {
+  transform: translateY(-5px) rotateX(3deg);
+}
+
+.envelope:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.86);
+  outline-offset: 8px;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: linear-gradient(156deg, #6b84ad, #47658e 72%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.envelope-back::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image:
+    radial-gradient(rgba(230, 238, 255, 0.09) 0.5px, transparent 0.8px),
+    radial-gradient(rgba(17, 24, 39, 0.06) 0.5px, transparent 0.85px);
+  background-size: 5px 5px, 7px 7px;
+  background-position: 0 0, 1px 2px;
+  pointer-events: none;
+}
+
+.envelope-back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 36%);
+  pointer-events: none;
+}
+
+.envelope-card {
+  position: absolute;
+  top: 7.5%;
+  left: 7.5%;
+  right: 7.5%;
+  bottom: 7.5%;
+  z-index: 6;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 18px 28px rgba(15, 23, 42, 0.24);
+  padding: 1.4rem 1.2rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(58%) scale(0.93);
+  transform-origin: bottom center;
+  opacity: 0;
+  transition:
+    transform 1.15s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 380ms ease 260ms;
+}
+
+.envelope-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image:
+    radial-gradient(rgba(71, 85, 105, 0.05) 0.5px, transparent 0.85px),
+    radial-gradient(rgba(148, 163, 184, 0.035) 0.5px, transparent 0.9px),
+    linear-gradient(130deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0));
+  background-size: 4px 4px, 7px 7px, 100% 100%;
+  background-position: 0 0, 1px 2px, 0 0;
+  pointer-events: none;
+}
+
+.envelope.open .envelope-card {
+  transform: translateY(-49%) scale(1.035);
+  opacity: 1;
+  z-index: 24;
+  box-shadow: 0 24px 36px rgba(15, 23, 42, 0.32);
+}
+
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  clip-path: polygon(0 100%, 100% 100%, 100% 29%, 50% 74%, 0 29%);
+  background:
+    linear-gradient(170deg, #637da4 0%, #4a668f 58%, #3f587f 92%),
+    radial-gradient(rgba(224, 236, 255, 0.08) 0.5px, transparent 0.8px);
+  background-size: auto, 6px 6px;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -9px 16px rgba(15, 23, 42, 0.24);
+  pointer-events: none;
+}
+
+.envelope-pocket::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 28.5%;
+  height: 4px;
+  background: linear-gradient(
+    180deg,
+    rgba(150, 174, 211, 0.55),
+    rgba(92, 119, 157, 0.85) 42%,
+    rgba(73, 99, 136, 0.94)
+  );
+}
+
+.envelope-pocket::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 28.5%;
+  width: 42%;
+  height: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(214, 226, 245, 0.6), rgba(255, 255, 255, 0));
+}
+
+.envelope-seam-mask {
+  position: absolute;
+  left: 50%;
+  top: 28.3%;
+  width: 44%;
+  height: 27%;
+  transform: translateX(-50%);
+  z-index: 14;
+  pointer-events: none;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(180deg, #7590b7 0%, #607da6 38%, #4d6b94 80%, #46648d 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -10px 14px rgba(15, 23, 42, 0.2);
+  opacity: 0.9;
+  transition: opacity 360ms ease 80ms;
+}
+
+.envelope-seam-mask::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    rgba(233, 241, 255, 0.72) 0%,
+    rgba(216, 228, 247, 0.35) 26%,
+    rgba(74, 98, 133, 0.24) 72%,
+    rgba(37, 55, 83, 0.48) 100%
+  );
+}
+
+.envelope-seam-mask::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: rgba(220, 232, 250, 0.34);
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 74%;
+  z-index: 15;
+  clip-path: polygon(0 0, 100% 0, 50% 102%);
+  background:
+    linear-gradient(160deg, #7a95bf 0%, #57749f 52%, #445f89 100%),
+    radial-gradient(rgba(234, 242, 255, 0.07) 0.5px, transparent 0.85px);
+  background-size: auto, 6px 6px;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  transform-origin: top center;
+  transition: transform 920ms cubic-bezier(0.2, 0.82, 0.2, 1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 8px 22px rgba(15, 23, 42, 0.34);
+}
+
+.envelope-flap::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 58%;
+  height: 3px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(224, 236, 255, 0.5), rgba(255, 255, 255, 0));
+}
+
+.envelope-flap::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  width: 34%;
+  height: 16%;
+  transform: translateX(-50%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(180deg, #4f6d98 0%, #3f5a82 100%);
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(183deg);
+}
+
+.envelope.open .envelope-seam-mask {
+  opacity: 0;
+}
+
+.envelope-seal {
+  position: absolute;
+  left: 50%;
+  top: 61%;
+  width: 88px;
+  height: 88px;
+  transform: translate(-50%, -50%);
+  border-radius: 44% 56% 52% 48% / 50% 47% 53% 50%;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffe4e6;
+  background:
+    radial-gradient(circle at 34% 28%, #be123c, #881337 65%);
+  box-shadow:
+    0 10px 24px rgba(15, 23, 42, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  animation: sealPulse 2.1s ease-in-out infinite;
+}
+
+.envelope-seal::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 48% 52% 44% 56% / 55% 45% 52% 48%;
+  border: 2px solid rgba(251, 113, 133, 0.28);
+}
+
+.envelope.open .envelope-seal {
+  opacity: 0;
+  transform: translate(-50%, -45%) scale(0.86);
+  transition: all 360ms ease;
+}
+
+.envelope-hint {
+  margin-top: 0.9rem;
+  color: rgba(224, 232, 247, 0.92);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: opacity 260ms ease, transform 260ms ease;
+}
+
+.envelope-hint.is-hidden {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+@keyframes envelopeFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes sealPulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening-cover,
+  .envelope,
+  .envelope-card,
+  .envelope-flap,
+  .envelope-seal,
+  .envelope-hint,
+  .envelope-wrapper {
+    animation: none !important;
+    transition: none !important;
+  }
+}
