@@ -3,27 +3,67 @@
 import { useState } from "react";
 import { X } from "lucide-react";
 
-export default function GalleryGrid({ images }: { images: string[] }) {
+type GalleryMode = "grid" | "marquee";
+
+export default function GalleryGrid({ images, mode = "grid" }: { images: string[]; mode?: GalleryMode }) {
     const [selectedImage, setSelectedImage] = useState<string | null>(null);
+    const marqueeImages =
+        mode === "marquee" && images.length === 1
+            ? [images[0], images[0], images[0]]
+            : images;
 
     return (
         <>
-            <div className={`grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 ${selectedImage ? 'blur-sm transition-all' : ''}`}>
-                {images.map((url, idx) => (
-                    <div
-                        key={idx}
-                        className="aspect-square rounded-lg overflow-hidden cursor-pointer hover:opacity-90 transition-opacity shadow-sm bg-gray-200"
-                        onClick={() => setSelectedImage(url)}
-                    >
-                        <img
-                            src={url}
-                            alt={`Gallery ${idx}`}
-                            className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                            loading="lazy"
-                        />
+            {mode === "marquee" ? (
+                <div className={`gallery-marquee ${selectedImage ? "is-lightbox-open" : ""}`}>
+                    <div className={`gallery-marquee-runner ${selectedImage ? "is-paused" : ""}`}>
+                        {[0, 1].map((cloneIndex) => (
+                            <div
+                                key={`strip-${cloneIndex}`}
+                                className="gallery-marquee-strip"
+                                aria-hidden={cloneIndex === 1}
+                            >
+                                {marqueeImages.map((url, idx) => (
+                                    <button
+                                        key={`marquee-${cloneIndex}-${idx}`}
+                                        type="button"
+                                        className="gallery-marquee-item"
+                                        onClick={() => setSelectedImage(url)}
+                                        tabIndex={cloneIndex === 1 ? -1 : 0}
+                                        aria-label={`Open gallery photo ${idx + 1}`}
+                                    >
+                                        <img
+                                            src={url}
+                                            alt={`Gallery ${idx + 1}`}
+                                            className="gallery-marquee-image"
+                                            loading="lazy"
+                                        />
+                                    </button>
+                                ))}
+                            </div>
+                        ))}
                     </div>
-                ))}
-            </div>
+                </div>
+            ) : (
+                <div className={`grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 ${selectedImage ? 'blur-sm transition-all' : ''}`}>
+                    {images.map((url, idx) => (
+                        <button
+                            key={idx}
+                            type="button"
+                            className="aspect-square rounded-lg overflow-hidden cursor-pointer hover:opacity-90 transition-opacity shadow-sm bg-gray-200 text-left"
+                            onClick={() => setSelectedImage(url)}
+                            aria-label={`Open gallery photo ${idx + 1}`}
+                        >
+                            <img
+                                src={url}
+                                alt={`Gallery ${idx + 1}`}
+                                className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                loading="lazy"
+                            />
+                        </button>
+                    ))}
+                </div>
+            )}
 
             {/* Lightbox */}
             {selectedImage && (

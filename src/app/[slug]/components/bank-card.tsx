@@ -1,9 +1,18 @@
 "use client";
 
 import { Check, Copy, CreditCard } from "lucide-react";
-import { useState } from "react";
+import { CSSProperties, useState } from "react";
+import { pickPaperClipAsset } from "@/lib/paper-clip-utils";
 
-export default function BankCard({ account }: { account: { bank_name: string, account_number: string, account_holder: string } }) {
+type BankCardVariant = "default" | "notebook";
+
+type BankCardProps = {
+    account: { bank_name: string, account_number: string, account_holder: string };
+    variant?: BankCardVariant;
+    clipSeed?: string;
+};
+
+export default function BankCard({ account, variant = "default", clipSeed }: BankCardProps) {
     const [copied, setCopied] = useState(false);
 
     const handleCopy = async () => {
@@ -33,8 +42,48 @@ export default function BankCard({ account }: { account: { bank_name: string, ac
         }
     };
 
+    if (variant === "notebook") {
+        const notebookClipAsset = pickPaperClipAsset(
+            clipSeed ?? `${account.bank_name}-${account.account_number}-${account.account_holder}`
+        );
+        const notebookClipStyle = {
+            ["--soft-clip-image" as string]: `url("${notebookClipAsset}")`,
+        } as CSSProperties;
+
+        return (
+            <div className="bank-card bank-card--notebook" style={notebookClipStyle}>
+                <div className="bank-card-header">
+                    <div>
+                        <p className="bank-card-label">Bank Name</p>
+                        <h3 className="bank-card-bank-name">{account.bank_name}</h3>
+                    </div>
+                    <CreditCard className="bank-card-icon" size={26} />
+                </div>
+
+                <div className="bank-card-section">
+                    <p className="bank-card-label">Account Number</p>
+                    <div className="bank-card-number-row">
+                        <p className="bank-card-number">{account.account_number}</p>
+                        <button
+                            onClick={handleCopy}
+                            className="bank-card-copy"
+                            title="Copy Number"
+                        >
+                            {copied ? <Check size={14} className="text-green-700" /> : <Copy size={14} />}
+                        </button>
+                    </div>
+                </div>
+
+                <div className="bank-card-section">
+                    <p className="bank-card-label">Account Holder</p>
+                    <p className="bank-card-holder">{account.account_holder}</p>
+                </div>
+            </div>
+        );
+    }
+
     return (
-        <div className="w-full max-w-sm bg-gradient-to-br from-slate-700 to-slate-800 text-white p-6 rounded-xl shadow-xl relative overflow-hidden group text-left">
+        <div className="bank-card w-full max-w-sm bg-gradient-to-br from-slate-700 to-slate-800 text-white p-6 rounded-xl shadow-xl relative overflow-hidden group text-left">
             {/* Decoration */}
             <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-16 -mt-16 blur-2xl"></div>
             <div className="absolute bottom-0 left-0 w-24 h-24 bg-indigo-500/20 rounded-full -ml-12 -mb-12 blur-xl"></div>
